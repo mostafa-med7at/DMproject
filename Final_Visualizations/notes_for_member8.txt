@@ -1,0 +1,65 @@
+﻿====================================================================
+HANDOVER NOTES FOR MEMBER 8 (REPORTING & PRESENTATION)
+Prepared by: Member 7 (Integration & Visualization Review)
+Folder: Final_Visualizations
+====================================================================
+
+1. MARKET BASKET ANALYSIS (ASSOCIATION RULES)
+- mba_01_top10_support.png:
+  Shows the top 10 most frequent items by support (%). Useful for highlighting
+  core anchor products in transactions.
+- mba_02_support_confidence_lift_scatter.png:
+  Scatters association rules by Support vs. Confidence colored/sized by Lift.
+  Useful for identifying high-confidence, high-lift cross-selling opportunities.
+- mba_03_top_rules_lift_heatmap.png:
+  Heatmap of top rules/lift values. Useful for quick visual comparison of
+  strongest antecedent-consequent pairs.
+
+2. CAR PRICE PREDICTION (REGRESSION)
+- reg_01_actual_vs_predicted.png (source: actual_vs_predicted.png):
+  Actual vs. predicted car prices against the ideal diagonal line. Note a high-price
+  outlier near ~3e6 with low predicted value, explaining elevated RMSE.
+- reg_02_residual_plot.png (source: residual_plot.png):
+  Residuals vs. predicted prices around zero; highlights variance and extreme
+  residual outliers at high actual prices.
+- reg_03_model_comparison.png (source: model_comparison.png):
+  Compares RMSE across Decision Tree, Random Forest, and Linear Regression.
+- reg_eda_01_price_distribution.png (source: price_distribution.png):
+  Distribution of log-transformed car prices (Log(1 + Price)), showing near-normal
+  shape after log scaling.
+- reg_eda_02_price_outliers.png (source: price_outliers.png):
+  Boxplot on log scale showing upper-tail outliers in car prices.
+
+3. HEART DISEASE PREDICTION (CLASSIFICATION)
+[Model Evaluation & Results]
+- clf_model_01_confusion_matrix.png:
+  Confusion matrix of the top model (Centroid Discriminant: TN=28, FP=4, FN=6, TP=21).
+- clf_model_02_roc_auc.png:
+  ROC curves and AUC scores comparing Centroid Discriminant (AUC=0.910),
+  Logistic Regression All Features (AUC=0.907), and Top-3 Features (AUC=0.832).
+- clf_model_03_actual_vs_predicted.png:
+  Left: Actual vs. Predicted class counts. Right: Predicted scores vs. actual
+  classes with the 0.5 decision threshold line.
+- clf_model_04_models_comparison.png:
+  Bar comparison of Accuracy, Precision, Recall, F1, and ROC_AUC across models.
+
+[Key EDA & Preprocessing Figures from Heart Disease Prediction/Notebook]
+- clf_eda_01_target_distribution.png: Raw multi-class (0-4) vs. binary target split.
+- clf_eda_02_numerical_histograms.png: Histograms of numerical features.
+- clf_eda_03_numerical_by_target.png: Numerical feature distributions grouped by target.
+- clf_eda_04_numerical_boxplots.png: Boxplots of numerical features.
+- clf_eda_05_categorical_counts.png: Value counts across categorical features.
+- clf_eda_06_categorical_vs_target.png: Stacked % target breakdown per category.
+- clf_eda_07_correlation_heatmap.png: Correlation matrix of numerical features + binary target.
+- clf_eda_08_feature_target_corr.png: Feature correlations with binary target (note -0.417
+  for thalach is close to the left margin).
+- clf_eda_09_pair_plot.png: Pairwise relationships across key numerical variables.
+- clf_eda_10_missing_values.png: Missing values before vs. after imputation (0 after).
+- clf_eda_11_outlier_boxplots.png: IQR winsorisation before (red) vs. after (green).
+
+4. TECHNICAL & INTEGRATION NOTES
+- All model evaluation plots for Heart Disease were generated via
+  Heart Disease Prediction/heart_visualizations.py using NumPy/Pandas/Matplotlib/Seaborn
+  to bypass Windows Application Control DLL restrictions on scikit-learn.
+- All files inside Final_Visualizations have been organized with standardized,
+  consistent filenames ready for final report and slide assembly.
